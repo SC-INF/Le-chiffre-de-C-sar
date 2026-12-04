@@ -7,11 +7,12 @@
 using namespace std;
 
 int main() {
-    int decalage{};
+    int cle{};
     const int minBorne = 0;
     const int maxBorne = 25;
-    const string nomFichierChiff{"claire.txt"};
-    const string nomFichierDechi{"chiffre.txt"};
+    const string fichierClair{"Output/clair.txt"};       
+    const string fichierChiffre{"Output/chiffre.txt"};
+    const string fichierDechiffre{"Output/dechiffre.txt"};
     string phraseSaisie {"Veuillez saisir un entier dans la borne mentionee "};
 
 
@@ -20,13 +21,13 @@ int main() {
     SautDeLigne(3);
 
     try {
-        decalage = SaisieDecalage(minBorne, maxBorne, phraseSaisie);
+        cle = SaisieDecalage(minBorne, maxBorne, phraseSaisie);
+        ChiffrementCesar(fichierClair, fichierChiffre, cle);
+        DechiffrementCesar(fichierChiffre, fichierDechiffre, cle);
     }
     catch (const exception& erreur) {
         cout << "Erreur : " << erreur.what() << endl;
     }
-
-    
 
     return 0;
 }
