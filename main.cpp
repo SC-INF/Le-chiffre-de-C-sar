@@ -7,13 +7,12 @@
 using namespace std;
 
 int main() {
-    int cle{};
+    const int cle{3}; //La clé est définie dans le programme.
     const int minBorne = 0;
     const int maxBorne = 25;
     const string fichierClair{"Output/clair.txt"};       
     const string fichierChiffre{"Output/chiffre.txt"};
     const string fichierDechiffre{"Output/dechiffre.txt"};
-    string phraseSaisie {"Veuillez saisir un entier dans la borne mentionee "};
 
 
     cout << "Ce programme permet de chiffrer le contenu d'un fichier avec Cesar." << endl;
@@ -21,7 +20,6 @@ int main() {
     SautDeLigne(3);
 
     try {
-        cle = SaisieDecalage(minBorne, maxBorne, phraseSaisie);
         ChiffrementCesar(fichierClair, fichierChiffre, cle);
         DechiffrementCesar(fichierChiffre, fichierDechiffre, cle);
     }
