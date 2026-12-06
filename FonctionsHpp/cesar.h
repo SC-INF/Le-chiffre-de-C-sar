@@ -1,9 +1,13 @@
 #ifndef CESAR_HPP
 #define CESAR_HPP
 
-char DecalerCaractere(char c, int decalage);
+#include <string>
 
-void DecalerFichier(const std::string& source, const std::string& destination, int decalage);
+void VerifierCle(int cle);
+
+char DecalerCaractere(char c, int cle);
+
+void DecalerFichier(const std::string& source, const std::string& destination, int cle);
 
 void ChiffrementCesar(const std::string& source, const std::string& destination, int cle);
 

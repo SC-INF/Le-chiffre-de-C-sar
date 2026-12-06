@@ -1,27 +1,27 @@
 #include <iostream>
-#include <fstream>
 #include <string>
 #include "./FonctionsHpp/cesar.h"
-#include "./FonctionsHpp/utilitaire.h"
 
 using namespace std;
 
 int main() {
     const int cle{3}; //La clé est définie dans le programme.
-    const int minBorne = 0;
-    const int maxBorne = 25;
     const string fichierClair{"Output/clair.txt"};       
     const string fichierChiffre{"Output/chiffre.txt"};
     const string fichierDechiffre{"Output/dechiffre.txt"};
 
 
-    cout << "Ce programme permet de chiffrer le contenu d'un fichier avec Cesar." << endl;
-
-    SautDeLigne(3);
-
     try {
         ChiffrementCesar(fichierClair, fichierChiffre, cle);
         DechiffrementCesar(fichierChiffre, fichierDechiffre, cle);
+
+        if (cle == 0) {
+            cout << "Cle nulle : aucun fichier de sortie produit." << endl;
+        }
+        else {
+            cout << "Texte chiffre enregistre dans chiffre.txt." << endl;
+            cout << "Texte dechiffre enregistre dans dechiffre.txt." << endl;
+        }
     }
     catch (const exception& erreur) {
         cout << "Erreur : " << erreur.what() << endl;
